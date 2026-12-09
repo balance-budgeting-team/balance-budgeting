@@ -2,17 +2,17 @@
 
 ECE 49595 SD I, Team 9, Fall 2026
 
-*Updated December 8, 2026*
+Updated December 8, 2026
 
 Jackson Graff, Hitaesh Saravanarajan, Aishwarya Aswin, and Srikar Mallajosyula
 
-# 1 Project Overview
+## 1 Project Overview
 
 Balance is an iOS personal finance app that helps college students and young adults manage their spending, build consistent financial habits, and balance financial responsibilities with quality of life. The app combines automatically imported banking activity with budget and savings goal management, financial summaries, and gamification features such as streaks that encourage continued engagement and progress. A conversational SMS agent supports the app by providing timely reminders, answering financial questions, and suggesting affordable products and activities based on each user’s goals and preferences.
 
-# 2 Scope
+## 2 Scope
 
-## 2.1 In Scope
+### 2.1 In Scope
 
 | **ID** | **Name**                                    | **Description and justification**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 |--------|---------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -27,7 +27,7 @@ Balance is an iOS personal finance app that helps college students and young adu
 | SYS-09 | Financial Habit Streaks                     | The system shall track and display streaks and basic achievements based on defined budget adherence or financial engagement criteria. This capability encourages consistent use and gives users visible feedback on their progress. Limiting initial gamification to streaks and achievements keeps implementation manageable while the team evaluates more involved budget-related gameplay. Proposal trace: Solution Description and Streak and Gamification Interface.                                                                                                              |
 | SYS-10 | Secure Onboarding and Permission Management | The system shall allow users to create an account, sign in securely, configure their profile, and manage authorization for financial accounts, calendar access, location access, and SMS messaging. This capability ensures that personal financial information and connected services are associated with the correct user and accessed with their permission. Using established authentication services and platform permission mechanisms makes this feasible within the project’s scope. Proposal trace: Onboarding and Permission Manager and Authentication and Profile Manager. |
 
-## 2.2 Under Evaluation
+### 2.2 Under Evaluation
 
 | **ID** | **Name**                    | **Issue and decision plan**                                                                                                                                                                                                                                                                                                 |
 |--------|-----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -35,7 +35,7 @@ Balance is an iOS personal finance app that helps college students and young adu
 | SYS-12 | Recurring Expense Detection | Evaluate monthly detection using at least 20 labeled recurring and 20 nonrecurring cases, separate from rule development. Proceed only if recall is at least 90% and the false positive rate (false positives divided by all nonrecurring cases) is at most 10%. Otherwise defer detection or revise the rule.              |
 | SYS-13 | Paycheck Cycle Budgeting    | Evaluate paycheck budgeting on at least 10 labeled scenarios including regular and irregular pay, changing dates, and cross-period bills. Proceed only if all calculated amounts match independently computed expected values and the feature can be implemented and tested without delaying core work; otherwise defer it. |
 
-## 2.3 Out of Scope
+### 2.3 Out of Scope
 
 | **ID** | **Name**                             | **Description and exclusion rationale**                                                                                                                                                                                                                                                                                                                                                                                      |
 |--------|--------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -44,7 +44,7 @@ Balance is an iOS personal finance app that helps college students and young adu
 | SYS-16 | Shared and Organization Budgets      | Balance will not support shared household budgets, joint user workspaces, or financial management for clubs and organizations. The project focuses on individual spending decisions and personal financial habits. Supporting multiple people within one budget would require additional permission models, ownership rules, and coordination features.                                                                      |
 | SYS-17 | User Created Reminders               | Balance will not allow users to create custom reminders or schedule arbitrary SMS messages. Proactive alerts will be generated by the system based on spending activity and its effect on budgets or goals. Excluding custom reminders keeps the messaging workflow focused on financial guidance and avoids adding a separate reminder-management feature.                                                                  |
 
-## 2.4 Assumptions
+### 2.4 Assumptions
 
 | **ID** | **Assumption**                                                                                                                                             | **Why it matters**                                                                                                                                                                                               |
 |--------|------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -53,7 +53,7 @@ Balance is an iOS personal finance app that helps college students and young adu
 | ASM-03 | Users provide reasonably accurate budgets, savings goals, obligations, and preferences and update them when their circumstances change.                    | Balance’s available-spending calculations and recommendations depend on information that bank transactions alone cannot fully describe. Incomplete or outdated inputs may reduce the usefulness of its guidance. |
 | ASM-04 | Users who enable calendar and location features understand that this information supplies context rather than a complete record of their planned spending. | A calendar event does not necessarily involve an expense, and being near a business does not indicate an intention to spend. Balance must combine this context with financial information and user input.        |
 
-## 2.5 Constraints
+### 2.5 Constraints
 
 | **ID** | **External constraint**                                                                                                   | **Effect on scope or design**                                                                                                                                                                                            |
 |--------|---------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -62,11 +62,11 @@ Balance is an iOS personal finance app that helps college students and young adu
 | CON-03 | Plaid, SMS, AI, and search providers impose their own access conditions, usage limits, pricing, and service availability. | Balance must operate within these restrictions and handle delayed, unavailable, or incomplete responses. Available financial institutions and provider access may also limit which integrations can be demonstrated.     |
 | CON-04 | Apple controls access to calendar and location data through platform permissions and operating-system restrictions.       | The app must request authorized access and handle denied or revoked permissions. Background processing and context updates must work within the capabilities permitted by iOS.                                           |
 
-# 3 Software Requirements
+## 3 Software Requirements
 
-## 3.1 Functional Requirements
+### 3.1 Functional Requirements
 
-### FR-01 Bank Account Linking
+#### FR-01 Bank Account Linking
 
 System Requirement ID: SYS-01
 
@@ -88,7 +88,7 @@ Tracing Information: SYS-01; proposal SR-1.
 
 Priority: Must Have
 
-### FR-02 Transaction Synchronization
+#### FR-02 Transaction Synchronization
 
 System Requirement ID: SYS-01
 
@@ -114,7 +114,7 @@ Tracing Information: SYS-01; proposal SR-1.
 
 Priority: Must Have
 
-### FR-03 Budget Goal and Preference Management
+#### FR-03 Budget Goal and Preference Management
 
 System Requirement ID: SYS-02
 
@@ -138,7 +138,7 @@ Tracing Information: SYS-02; proposal SR-2.
 
 Priority: Must Have
 
-### FR-04 Available to Spend Calculation
+#### FR-04 Available to Spend Calculation
 
 System Requirement ID: SYS-02
 
@@ -188,7 +188,7 @@ Tracing Information: SYS-02; proposal SR-2.
 
 Priority: Must Have
 
-### FR-05 SMS Affordability Check
+#### FR-05 SMS Affordability Check
 
 System Requirement ID: SYS-03
 
@@ -226,7 +226,7 @@ Tracing Information: SYS-03; proposal SR-3.
 
 Priority: Must Have
 
-### FR-06 SMS Budget and Goal Changes
+#### FR-06 SMS Budget and Goal Changes
 
 System Requirement ID: SYS-03
 
@@ -254,7 +254,7 @@ Tracing Information: SYS-03; proposal SR-3.
 
 Priority: Must Have
 
-### FR-07 Budget Threshold Alerts
+#### FR-07 Budget Threshold Alerts
 
 System Requirement ID: SYS-04
 
@@ -280,7 +280,7 @@ Tracing Information: SYS-04; proposal SR-4.
 
 Priority: Must Have
 
-### FR-08 Recommendation Results
+#### FR-08 Recommendation Results
 
 System Requirement ID: SYS-05
 
@@ -304,7 +304,7 @@ Tracing Information: SYS-05; proposal SR-5.
 
 Priority: Must Have
 
-### FR-09 Financial Dashboard
+#### FR-09 Financial Dashboard
 
 System Requirement ID: SYS-06
 
@@ -330,7 +330,7 @@ Tracing Information: SYS-06; proposal SR-6.
 
 Priority: Must Have
 
-### FR-10 Manual Transaction Corrections
+#### FR-10 Manual Transaction Corrections
 
 System Requirement ID: SYS-06
 
@@ -354,7 +354,7 @@ Tracing Information: SYS-06; proposal SR-6.
 
 Priority: Must Have
 
-### FR-11 Calendar Context Collection
+#### FR-11 Calendar Context Collection
 
 System Requirement ID: SYS-07
 
@@ -378,7 +378,7 @@ Tracing Information: SYS-07; proposal Calendar and Location Context Collector.
 
 Priority: Should Have
 
-### FR-12 Nearby Recommendation Search
+#### FR-12 Nearby Recommendation Search
 
 System Requirement ID: SYS-08
 
@@ -402,7 +402,7 @@ Tracing Information: SYS-08; proposal SR-5 and location-context capability.
 
 Priority: Should Have
 
-### FR-13 Streak and Achievement Calculation
+#### FR-13 Streak and Achievement Calculation
 
 System Requirement ID: SYS-09
 
@@ -428,7 +428,7 @@ Tracing Information: SYS-09; proposal gamification capability.
 
 Priority: Should Have
 
-### FR-14 Phone Number Verification
+#### FR-14 Phone Number Verification
 
 System Requirement ID: SYS-10
 
@@ -452,7 +452,7 @@ Tracing Information: SYS-10; proposal Onboarding and Permission Manager.
 
 Priority: Must Have
 
-### FR-15 Integration Revocation
+#### FR-15 Integration Revocation
 
 System Requirement ID: SYS-10
 
@@ -480,7 +480,7 @@ Tracing Information: SYS-10; proposal permission-management capability.
 
 Priority: Must Have
 
-### FR-16 Proactive SMS Preferences
+#### FR-16 Proactive SMS Preferences
 
 System Requirement ID: SYS-04
 
@@ -504,7 +504,7 @@ Tracing Information: SYS-04; proposal SR-4; supports SYS-10 messaging permission
 
 Priority: Must Have
 
-### FR-17 Recommendation Eligibility and No Results
+#### FR-17 Recommendation Eligibility and No Results
 
 System Requirement ID: SYS-05
 
@@ -528,7 +528,7 @@ Tracing Information: SYS-05; proposal SR-5.
 
 Priority: Must Have
 
-### FR-18 Calendar Context Updates and Guidance
+#### FR-18 Calendar Context Updates and Guidance
 
 System Requirement ID: SYS-07
 
@@ -554,7 +554,7 @@ Tracing Information: SYS-07; proposal Calendar and Location Context Collector.
 
 Priority: Should Have
 
-### FR-19 Missing or Stale Location Handling
+#### FR-19 Missing or Stale Location Handling
 
 System Requirement ID: SYS-08
 
@@ -580,7 +580,7 @@ Tracing Information: SYS-08; proposal location-context capability.
 
 Priority: Should Have
 
-### FR-20 Gamification Display
+#### FR-20 Gamification Display
 
 System Requirement ID: SYS-09
 
@@ -604,7 +604,7 @@ Tracing Information: SYS-09; proposal Streak and Gamification Interface.
 
 Priority: Should Have
 
-### FR-21 Account Access and Sessions
+#### FR-21 Account Access and Sessions
 
 System Requirement ID: SYS-10
 
@@ -628,7 +628,7 @@ Tracing Information: SYS-10; proposal Authentication and Profile Manager.
 
 Priority: Must Have
 
-### FR-22 Budget Mini Game Progress
+#### FR-22 Budget Mini Game Progress
 
 System Requirement ID: SYS-11
 
@@ -652,7 +652,7 @@ Tracing Information: SYS-11; under-evaluation budget mini-game.
 
 Priority: Could Have
 
-### FR-23 Budget Mini Game Persistence
+#### FR-23 Budget Mini Game Persistence
 
 System Requirement ID: SYS-11
 
@@ -676,7 +676,7 @@ Tracing Information: SYS-11; under-evaluation budget mini-game.
 
 Priority: Could Have
 
-### FR-24 Recurring Expense Suggestions
+#### FR-24 Recurring Expense Suggestions
 
 System Requirement ID: SYS-12
 
@@ -698,7 +698,7 @@ Tracing Information: SYS-12; under-evaluation recurring-expense detection.
 
 Priority: Could Have
 
-### FR-25 Recurring Expense Confirmation
+#### FR-25 Recurring Expense Confirmation
 
 System Requirement ID: SYS-12
 
@@ -722,7 +722,7 @@ Tracing Information: SYS-12; under-evaluation recurring-expense detection.
 
 Priority: Could Have
 
-### FR-26 Paycheck Schedule Management
+#### FR-26 Paycheck Schedule Management
 
 System Requirement ID: SYS-13
 
@@ -746,7 +746,7 @@ Tracing Information: SYS-13; under-evaluation paycheck-cycle budgeting.
 
 Priority: Could Have
 
-### FR-27 Paycheck Window Calculation
+#### FR-27 Paycheck Window Calculation
 
 System Requirement ID: SYS-13
 
@@ -770,7 +770,7 @@ Tracing Information: SYS-13; under-evaluation paycheck-cycle budgeting.
 
 Priority: Could Have
 
-### FR-28 Bank Connection Status and Reconnection
+#### FR-28 Bank Connection Status and Reconnection
 
 System Requirement ID: SYS-01
 
@@ -784,7 +784,7 @@ Supporting Context: Reconnection uses the provider authorization flow. A tempora
 
 Tracing Information: SYS-01; related to FR-01, FR-02, FR-15, and NFR-02. Priority: Must Have
 
-### FR-29 Financial History Export
+#### FR-29 Financial History Export
 
 System Requirement ID: SYS-06
 
@@ -798,7 +798,7 @@ Supporting Context: Export is a stretch goal. Access tokens, credentials, and fu
 
 Tracing Information: SYS-06; related to FR-09, FR-10, and NFR-01. Priority: Could Have
 
-### FR-30 Calendar-Based Spending Reminders
+#### FR-30 Calendar-Based Spending Reminders
 
 System Requirement ID: SYS-07
 
@@ -812,9 +812,9 @@ Supporting Context: Eligibility uses the latest successful FR-11 refresh; edits 
 
 Tracing Information: SYS-07; related to FR-11, FR-16, FR-18, and SYS-17. Priority: Should Have
 
-## 3.2 Non Functional Requirements
+### 3.2 Non Functional Requirements
 
-### NFR-01 Financial Data Protection and User Isolation
+#### NFR-01 Financial Data Protection and User Isolation
 
 System Requirement ID: SYS-10
 
@@ -848,7 +848,7 @@ Tracing Information: SYS-10 and SYS-01; proposal SR-1. It also addresses the "Si
 
 Priority: Must Have
 
-### NFR-02 Graceful Handling of External Service Failures
+#### NFR-02 Graceful Handling of External Service Failures
 
 System Requirement ID: SYS-01, SYS-03, SYS-05
 
@@ -924,7 +924,7 @@ Tracing Information: SYS-01, SYS-03, SYS-05; proposal SR-1, SR-3, SR-5; supports
 
 Priority: Must Have
 
-### NFR-03 Dashboard Load Performance
+#### NFR-03 Dashboard Load Performance
 
 System Requirement ID: SYS-06
 
@@ -956,7 +956,7 @@ Tracing Information: SYS-06; proposal SR-6.
 
 Priority: Should Have
 
-### NFR-04 iOS Accessibility
+#### NFR-04 iOS Accessibility
 
 System Requirement ID: SYS-06, SYS-10
 
@@ -992,7 +992,7 @@ Tracing Information: SYS-06 and SYS-10; proposal SR-6. The onboarding coverage i
 
 Priority: Must Have
 
-### NFR-05 Testable External Integrations
+#### NFR-05 Testable External Integrations
 
 System Requirement ID: \[SYS-01, SYS-03, SYS-05
 
@@ -1022,7 +1022,7 @@ Tracing Information: SYS-01, SYS-03, SYS-05; proposal SR-1, SR-3, SR-5.
 
 Priority: Should Have
 
-# 4 Deliverables
+## 4 Deliverables
 
 | **ID** | **Tangible output**                            | **Contents and completion evidence**                                                                                                                                                                                                                                                                                                                                                 | **Requirement IDs**                                                            |
 |--------|------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
@@ -1034,13 +1034,13 @@ Priority: Should Have
 | DEL-06 | Verification and Documentation Package         | A project repository containing automated test suites, CI test reports, security and accessibility test results, API documentation, architecture diagrams, deployment instructions, and a requirements traceability matrix. Completion will be demonstrated through reproducible test runs, documented verification results, and instructions for building and deploying the system. | FR-01 through FR- 21 NFR-01 through NFR-05; FR-28, FR-30; FR-29 if implemented |
 | DEL-07 | Optional Feature Extension Package             | If approved, optional components for the budget mini-game, recurring expense detection, paycheck cycle budgeting, or financial history export, with integration and test evidence. Unimplemented features are documented as deferred.                                                                                                                                                | FR-22 through FR-27; FR-29 (conditional)                                       |
 
-# 5 Standards
+## 5 Standards
 
-## 5.1 ISO/IEC 27001:2022 — Information Security Management Systems (2022)
+### 5.1 ISO/IEC 27001:2022 — Information Security Management Systems (2022)
 
 Standard: International Organization for Standardization (ISO) and International Electrotechnical Commission (IEC), ISO/IEC 27001:2022, Information Security Management Systems — Requirements \[1\].
 
-URL: https://www.iso.org/standard/27001
+URL: <https://www.iso.org/standard/27001>
 
 Applicability: Balance connects to users' bank accounts through Plaid and handles sensitive financial information, including account balances, transactions, and access tokens. ISO/IEC 27001:2022 provides a framework for managing information security risks and protecting sensitive data.
 
@@ -1050,11 +1050,11 @@ Compliance Plan: We will follow the tests in NFR-01 to verify encryption, check 
 
 Related Requirements: FR-01, FR-15, FR-21, NFR-01.
 
-## 5.2 NIST SP 800-63B-4 — Digital Identity Guidelines: Authentication and Authenticator Management (2025)
+### 5.2 NIST SP 800-63B-4 — Digital Identity Guidelines: Authentication and Authenticator Management (2025)
 
 Standard: National Institute of Standards and Technology (NIST), NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management \[2\].
 
-URL: https://doi.org/10.6028/NIST.SP.800-63B-4
+URL: <https://doi.org/10.6028/NIST.SP.800-63B-4>
 
 Applicability: Balance requires users to register, sign in, sign out, and verify their phone numbers before accessing financial information through SMS. NIST SP 800-63B-4 provides guidelines for secure user authentication and credential management.
 
@@ -1064,11 +1064,11 @@ Compliance Plan: We will follow FR-21 to test valid and invalid login attempts, 
 
 Related Requirements: FR-14, FR-21, NFR-01.
 
-## 5.3 WCAG 2.2 — Web Content Accessibility Guidelines (2023)
+### 5.3 WCAG 2.2 — Web Content Accessibility Guidelines (2023)
 
 Standard: World Wide Web Consortium (W3C), Web Content Accessibility Guidelines (WCAG) 2.2, W3C Recommendation \[3\].
 
-URL: https://www.w3.org/TR/WCAG22/
+URL: <https://www.w3.org/TR/WCAG22/>
 
 Applicability: Balance includes an iOS application where users view financial summaries, manage budgets, and update account settings. WCAG 2.2 provides accessibility criteria that can guide the design of an interface usable by people with different visual and physical abilities.
 
@@ -1078,26 +1078,26 @@ Compliance Plan: We will follow NFR-04 by using XCTest accessibility audits and 
 
 Related Requirements: FR-09, FR-10, FR-21, NFR-04.
 
-# 6 Development Methodology
+## 6 Development Methodology
 
 Chosen methodology: Scrum, with two-week sprints
 
 The team chose Scrum because Balance is new product development with a fixed end date and four subsystems that have to come together: the backend API, the Plaid integration, the SMS agent and the iOS app. Two-week sprints make us integrate these pieces regularly, so problems such as failed Plaid webhooks show up early instead of at the end of the semester. Each sprint also ends with a working demo for our mentor and course staff. Sprint reviews and retrospectives suit the parts of Balance with no obvious solution, such as the affordability logic and the agent's prompts, which we can refine each sprint against test scenarios and user feedback. We considered Kanban, but its continuous flow lacks the fixed cadence and milestones we need to meet Senior Design deadlines. Because we are a part-time student team, we will plan each sprint around members' available hours and leave breaks and exam weeks unscheduled.
 
-# 7 Verification and Validation Plan
+## 7 Verification and Validation Plan
 
 Verification and validation plan: [Balance Verification and Validation Plan (PDF)](https://github.com/balance-budgeting-team/balance-budgeting/blob/main/doc/Balance_Verification_and_Validation.pdf)
 
-# 8 Project Schedule
+## 8 Project Schedule
 
 Final Gantt chart: [Balance Spring 2027 Gantt Chart (PDF)](https://github.com/balance-budgeting-team/balance-budgeting/blob/main/doc/Balance_Gantt_Spring2027.pdf)
 
 The chart covers all 16 weeks of SD II (Jan 11 to May 1, 2027) as eight two-week Scrum sprints (Sprint 0 to Sprint 7). It builds on our Exercise 6 drafts and the schedule in the Verification and Validation Plan, and breaks the work into 63 tasks across 11 workstreams, each with an owner.
 
-## 8.1 Milestones and Integration Checkpoints
+### 8.1 Milestones and Integration Checkpoints
 
 | ID | Date | Checkpoint |
-|----|------|------------|
+| --- | --- | --- |
 | M0 | Jan 22, 2027 | CI pipeline and AWS staging environment live |
 | M1 | Feb 19, 2027 | Walking skeleton: Plaid to database to SMS round trip (IT-1), V1 SMS check |
 | M2 | Mar 5, 2027 | MVP demo, system test ST-1 (FR-01 to FR-06), V2 acceptance, stretch go/no-go |
@@ -1106,10 +1106,10 @@ The chart covers all 16 weeks of SD II (Jan 11 to May 1, 2027) as eight two-week
 | M4 | Apr 23, 2027 | Release candidate and code freeze |
 | M5 | Quiet Week (Apr 26 to May 1, 2027) | Final presentation and live demo of the deployed system |
 
-## 8.2 Workstreams and Owners
+### 8.2 Workstreams and Owners
 
 | Workstream | Main owner(s) |
-|------------|---------------|
+| --- | --- |
 | 1 Setup and infrastructure | Whole team |
 | 2 Authentication and security (SYS-10) | Aishwarya Aswin, Srikar Mallajosyula |
 | 3 Plaid bank integration (SYS-01) | Jackson Graff |
@@ -1122,7 +1122,7 @@ The chart covers all 16 weeks of SD II (Jan 11 to May 1, 2027) as eight two-week
 | 10 Testing, integration, and V&V | Whole team |
 | 11 Deployment and final demo | Whole team |
 
-## 8.3 How the Schedule Meets the Requirements
+### 8.3 How the Schedule Meets the Requirements
 
 - **Holidays and breaks:** MLK Day (Jan 18) and Spring Break (Mar 15 to 20) have no work scheduled. No project work is planned during finals week (May 3 to 8).
 - **Testing throughout:** unit tests and automated regression run on every pull request from Sprint 0. Validation checkpoints V0 to V4 and test cycles IT-1, ST-1, IT-2, ST-2, and ST-3 are spread across the semester, with fix windows after each one.
@@ -1132,14 +1132,14 @@ The chart covers all 16 weeks of SD II (Jan 11 to May 1, 2027) as eight two-week
 
 Test IDs and validation checkpoints match the Verification and Validation Plan and the RVTM.
 
-# 9 GenAI Statement
+## 9 GenAI Statement
 
 LLMs like ChatGPT and Claude were used to help organize and formalize our thoughts in an effective manner in this document. All ideas presented are originally ours, with gen ai helping with the writing of this document. Claude (Anthropic) was also used to merge the team's Exercise 6 drafts into the final Gantt chart and to draft the Section 8 summary; the team set the tasks, owners, and dates.
 
-# 10 References
+## 10 References
 
-\[1\] International Organization for Standardization and International Electrotechnical Commission, Information security, cybersecurity and privacy protection — Information security management systems — Requirements, ISO/IEC 27001:2022, Oct. 2022. \[Online\]. Available: https://www.iso.org/standard/27001. \[Accessed: Oct. 15, 2026\].
+\[1\] International Organization for Standardization and International Electrotechnical Commission, Information security, cybersecurity and privacy protection — Information security management systems — Requirements, ISO/IEC 27001:2022, Oct. 2022. \[Online\]. Available: <https://www.iso.org/standard/27001>. \[Accessed: Oct. 15, 2026\].
 
-\[2\] D. Temoshok et al., Digital Identity Guidelines: Authentication and Authenticator Management, NIST Special Publication 800-63B-4, National Institute of Standards and Technology, Jul. 2025. \[Online\]. Available: https://doi.org/10.6028/NIST.SP.800-63B-4. \[Accessed: Oct. 15, 2026\].
+\[2\] D. Temoshok et al., Digital Identity Guidelines: Authentication and Authenticator Management, NIST Special Publication 800-63B-4, National Institute of Standards and Technology, Jul. 2025. \[Online\]. Available: <https://doi.org/10.6028/NIST.SP.800-63B-4>. \[Accessed: Oct. 15, 2026\].
 
-\[3\] World Wide Web Consortium, Web Content Accessibility Guidelines (WCAG) 2.2, W3C Recommendation, Oct. 2023. \[Online\]. Available: https://www.w3.org/TR/WCAG22/. \[Accessed: Oct. 15, 2026\].
+\[3\] World Wide Web Consortium, Web Content Accessibility Guidelines (WCAG) 2.2, W3C Recommendation, Oct. 2023. \[Online\]. Available: <https://www.w3.org/TR/WCAG22/>. \[Accessed: Oct. 15, 2026\].
